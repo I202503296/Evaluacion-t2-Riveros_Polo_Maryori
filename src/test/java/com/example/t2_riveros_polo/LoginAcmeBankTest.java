@@ -68,7 +68,11 @@ public class LoginAcmeBankTest {
         String textoMensaje = driver.findElement(By.id("mensaje")).getText();
         assertEquals("Todos los campos son obligatorios", textoMensaje);
     }
-
-
+    @AfterAll
+    static void cerrarSesion() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
 
 }
