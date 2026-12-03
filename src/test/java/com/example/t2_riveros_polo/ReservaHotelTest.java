@@ -34,6 +34,12 @@ public class ReservaHotelTest {
         String resultado = reservaHotel.registrarHabitacion("205", "Carlos Perez", LocalDate.now());
         assertEquals("Debe ingresar una fecha valida", resultado);
     }
+    @Test
+    void test5_RegistroExitoso() {
+        String resultado = reservaHotel.registrarHabitacion("301", "Maria Lopez", LocalDate.now().plusDays(2));
+        assertEquals("El registro ha sido exitoso", resultado);
+    }
+
 
 
 
