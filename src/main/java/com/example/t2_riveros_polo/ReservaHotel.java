@@ -4,6 +4,11 @@ import java.time.LocalDate;
 
 public class ReservaHotel {
     public String registrarHabitacion(String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
+        if (numeroHabitacion == null || numeroHabitacion.trim().isEmpty() ||
+                nombreCliente == null || nombreCliente.trim().isEmpty() ||
+                fechaReserva == null) {
+            return "Debe ingresar los datos requeridos";
+        }
         return "";
     }
 }
