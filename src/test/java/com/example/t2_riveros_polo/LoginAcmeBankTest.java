@@ -57,6 +57,18 @@ public class LoginAcmeBankTest {
         String textoMensaje = driver.findElement(By.id("mensaje")).getText();
         assertEquals("Credenciales inválidas", textoMensaje);
     }
+    @Test
+    @Order(3)
+    void escenario3_CamposVacios() {
+        File archivoHtml = new File("src/main/resources/login_acmebank.html");
+        driver.get(archivoHtml.toURI().toString());
+
+        driver.findElement(By.id("loginBtn")).click();
+
+        String textoMensaje = driver.findElement(By.id("mensaje")).getText();
+        assertEquals("Todos los campos son obligatorios", textoMensaje);
+    }
+
 
 
 }
