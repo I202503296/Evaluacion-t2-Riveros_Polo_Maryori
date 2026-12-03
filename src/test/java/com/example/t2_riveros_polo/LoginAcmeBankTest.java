@@ -44,5 +44,19 @@ public class LoginAcmeBankTest {
         String textoMensaje = driver.findElement(By.id("mensaje")).getText();
         assertEquals("Bienvenido, admin", textoMensaje);
     }
+    @Test
+    @Order(2)
+    void escenario2_CredencialesInvalidas() {
+        File archivoHtml = new File("src/main/resources/login_acmebank.html");
+        driver.get(archivoHtml.toURI().toString());
+
+        driver.findElement(By.id("username")).sendKeys("usuario_error");
+        driver.findElement(By.id("password")).sendKeys("clave_error");
+        driver.findElement(By.id("loginBtn")).click();
+
+        String textoMensaje = driver.findElement(By.id("mensaje")).getText();
+        assertEquals("Credenciales inválidas", textoMensaje);
+    }
+
 
 }
