@@ -29,6 +29,12 @@ public class ReservaHotelTest {
         String resultado = reservaHotel.registrarHabitacion("101", "Ana", LocalDate.now().plusDays(1));
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
     }
+    @Test
+    void test4_FechaReservaInvalida() {
+        String resultado = reservaHotel.registrarHabitacion("205", "Carlos Perez", LocalDate.now());
+        assertEquals("Debe ingresar una fecha valida", resultado);
+    }
+
 
 
 }
