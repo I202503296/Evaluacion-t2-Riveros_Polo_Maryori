@@ -1,0 +1,34 @@
+package com.example.t2_riveros_polo;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import java.io.File;
+import java.time.Duration;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+public class LoginAcmeBankTest {
+
+    private static WebDriver driver;
+
+    @BeforeAll
+    static void configurarWebDriver() {
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.manage().deleteAllCookies();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+        File archivoHtml = new File("src/main/resources/login_acmebank.html");
+        driver.get(archivoHtml.toURI().toString());
+    }
+
+    @Test
+    @Order(0)
+    void verificarCargaPagina() {
+        assertEquals("ACME Bank - Login", driver.getTitle());
+    }
+}
