@@ -12,7 +12,13 @@ public class ReservaHotel {
         if (!numeroHabitacion.matches("^[1-3][0-9]{2}$")) {
             return "Ingrese una habitación valida";
         }
+        String soloLetras = nombreCliente.replaceAll("[^a-zA-ZáéíóúÁÉÍÓÚñÑ]", "");
+        if (soloLetras.length() < 4) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
 
         return "";
     }
+
 }
